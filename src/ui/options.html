@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>chrome-cappy settings</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1><img src="../../icons/icon48.png" alt="" width="32" height="32" /> <span data-en="chrome-cappy settings" data-ja="chrome-cappy の設定"></span></h1>
+      <p class="note" data-en="Records the audio of a Chrome tab (remote) and your microphone (me) in the session format of cappy / wincappy. Transcribe and summarize the recordings with the cappy command." data-ja="Chrome のタブの音声（相手）とマイク（自分）を cappy / wincappy のセッション形式で録音します。文字起こしと要約は cappy コマンドで行います。"></p>
+
+      <div id="error" class="banner error" hidden></div>
+
+      <section id="output">
+        <h2 data-en="1. Output folder" data-ja="1. 保存先フォルダ"></h2>
+        <p data-en="Choose the output_dir of cappy / wincappy, so that the sessions are next to the ones they record:" data-ja="cappy / wincappy の output_dir を選ぶと、それらで録音したセッションと同じ場所に保存されます:"></p>
+        <ul class="note">
+          <li>macOS (cappy): <code>~/Recordings/cappy</code></li>
+          <li>Windows (wincappy): <code>%USERPROFILE%\Recordings\wincappy</code></li>
+        </ul>
+        <p class="note" data-en="If the folder does not exist yet, create it in the folder picker. Chrome asks for permission to edit files in it; choose &quot;Allow on every visit&quot; if it is offered, so you are not asked again." data-ja="フォルダがまだなければ、フォルダ選択の画面で作成してください。Chrome がフォルダ内のファイルの編集の許可を求めます。「アクセスを常に許可」が表示されたら選ぶと、次から聞かれません。"></p>
+        <div class="row">
+          <button id="pick-output" class="primary" data-en="Choose folder…" data-ja="フォルダを選ぶ…"></button>
+          <button id="grant-output" hidden data-en="Allow access" data-ja="アクセスを許可"></button>
+          <span><span data-en="Current:" data-ja="現在:"></span> <code id="output-name">—</code> <span id="output-state" class="badge"></span></span>
+        </div>
+
+        <h3 data-en="Path of the folder for the command line" data-ja="コマンドで使うフォルダのパス"></h3>
+        <p class="note" data-en="The browser does not tell the extension where the folder is. Enter its path as your shell sees it; it is used in the cappy command shown after saving." data-ja="拡張機能からはフォルダの場所が分からないため、シェルから見たパスを入力してください。保存後に表示する cappy コマンドに使います。"></p>
+        <div class="row">
+          <input id="cli-base" type="text" class="wide" />
+        </div>
+        <p class="note"><span data-en="Example:" data-ja="例:"></span> <code id="cli-example"></code></p>
+      </section>
+
+      <section id="mic">
+        <h2 data-en="2. Microphone" data-ja="2. マイク"></h2>
+        <div class="row">
+          <button id="grant-mic" class="primary" data-en="Allow the microphone" data-ja="マイクを許可"></button>
+          <span id="mic-state" class="badge"></span>
+        </div>
+        <p class="note" data-en="The recorder runs in the background and cannot ask for the microphone itself, so allow it here once." data-ja="録音はバックグラウンドで動くためマイクの許可を求められません。ここで一度許可してください。"></p>
+        <label class="check"><input id="record-mic" type="checkbox" /> <span data-en="Record the microphone (the &quot;mic&quot; track, you)" data-ja="マイクを録音する（mic トラック = 自分）"></span></label>
+        <div class="row">
+          <label for="mic-device" data-en="Input device" data-ja="入力デバイス"></label>
+          <select id="mic-device"></select>
+        </div>
+        <label class="check"><input id="start-muted" type="checkbox" /> <span data-en="Start with the microphone muted" data-ja="マイクをミュートした状態で開始"></span></label>
+        <label class="check"><input id="echo-cancellation" type="checkbox" /> <span data-en="Echo cancellation (removes the meeting audio the microphone picks up from speakers)" data-ja="エコーキャンセル（スピーカーの会議音声をマイクが拾った分を取り除く）"></span></label>
+        <label class="check"><input id="noise-suppression" type="checkbox" /> <span data-en="Noise suppression" data-ja="ノイズ抑制"></span></label>
+        <label class="check"><input id="auto-gain-control" type="checkbox" /> <span data-en="Automatic gain control" data-ja="自動音量調整"></span></label>
+        <p class="note" data-en="Mute the meeting app and the recording together: the meeting app keeps the microphone open while you are muted in it." data-ja="会議アプリでミュートしてもマイクは開いたままなので、録音側も一緒にミュートしてください。"></p>
+      </section>
+
+      <section id="shots">
+        <h2 data-en="3. Screenshots" data-ja="3. スクリーンショット"></h2>
+        <label class="check"><input id="capture-video" type="checkbox" /> <span data-en="Capture the tab's video for screenshots (works while the tab is in the background)" data-ja="スクリーンショット用にタブの映像も取り込む（タブが裏にあっても撮れます）"></span></label>
+        <p class="note" data-en="When this is off, screenshots capture the visible tab, so the recorded tab has to be in front. Screenshots are saved as screenshots/001_00-12-34.png in the session." data-ja="オフにすると表示中のタブを撮るため、録音中のタブを表示しておく必要があります。セッションの screenshots/001_00-12-34.png に保存します。"></p>
+      </section>
+
+      <section id="keys">
+        <h2 data-en="4. Keyboard shortcuts" data-ja="4. キーボードショートカット"></h2>
+        <table>
+          <tbody id="commands"></tbody>
+        </table>
+        <p><button id="open-shortcuts" data-en="Change shortcuts" data-ja="ショートカットを変更"></button></p>
+      </section>
+
+      <section id="transcribe">
+        <h2 data-en="5. Transcription and summary" data-ja="5. 文字起こしと要約"></h2>
+        <p data-en="A saved session has session.json, remote.wav (tab), mic.wav (you) and screenshots/ in the layout of cappy / wincappy. Run:" data-ja="保存したセッションには cappy / wincappy と同じ形式の session.json、remote.wav（タブ）、mic.wav（自分）、screenshots/ があります。次を実行してください:"></p>
+        <pre><code>cappy transcribe &lt;session dir&gt; --summarize
+cappy speakers &lt;session dir&gt; --set "Remote 2=Suzuki"
+cappy summarize &lt;session dir&gt; --force</code></pre>
+        <p class="note" data-en="The command after saving is in the popup and the notification. cappy creates the files to send (16 kHz mono) from the WAV files, then transcribes and summarizes with the profile of config.toml." data-ja="保存後のコマンドはポップアップと通知に表示されます。cappy が WAV から送信用ファイル（16 kHz モノラル）を作り、config.toml のプロファイルで文字起こしと要約を行います。"></p>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

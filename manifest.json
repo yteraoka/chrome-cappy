@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "chrome-cappy",
+  "version": "0.1.0",
+  "description": "Records a tab's audio and your microphone, with screenshots, for transcription and summaries with cappy / wincappy.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "offscreen", "activeTab", "storage", "unlimitedStorage", "notifications"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/ui/popup.html",
+    "default_title": "chrome-cappy",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/ui/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-recording": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "Start / stop recording the current tab"
+    },
+    "toggle-mic": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "Mute / unmute the microphone"
+    },
+    "take-screenshot": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Screenshot of the recorded tab"
+    },
+    "add-marker": {
+      "suggested_key": { "default": "Alt+Shift+K" },
+      "description": "Add a marker"
+    }
+  }
+}

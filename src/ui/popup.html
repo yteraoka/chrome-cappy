@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>chrome-cappy</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <span class="logo"><img src="../../icons/icon32.png" alt="" width="16" height="16" /> chrome-cappy</span>
+      <button id="open-options" class="icon" title="Settings" aria-label="Settings">⚙</button>
+    </header>
+
+    <div id="error" class="banner error" hidden></div>
+
+    <section id="unfinished" class="banner warn" hidden>
+      <p data-en="A recording was not saved:" data-ja="保存されていない録音があります:"></p>
+      <p><code id="unfinished-name"></code></p>
+      <div class="row">
+        <button id="recover" class="primary" data-en="Recover and save" data-ja="復旧して保存"></button>
+        <button id="discard" data-en="Discard" data-ja="破棄"></button>
+      </div>
+    </section>
+
+    <section id="output-missing" class="banner warn" hidden>
+      <p data-en="Choose the folder to save recordings in (the output_dir of cappy / wincappy)." data-ja="録音の保存先フォルダ（cappy / wincappy の output_dir）を選んでください。"></p>
+      <button id="choose-output" class="primary" data-en="Open settings" data-ja="設定を開く"></button>
+    </section>
+
+    <section id="output-permission" class="banner warn" hidden>
+      <p><span data-en="Allow access to the output folder:" data-ja="保存先フォルダへのアクセスを許可してください:"></span> <code class="output-name"></code></p>
+      <button id="grant-output" class="primary" data-en="Allow" data-ja="許可する"></button>
+    </section>
+
+    <section id="mic-permission" class="banner warn" hidden>
+      <p data-en="The microphone is not allowed yet, so your voice will not be recorded." data-ja="マイクがまだ許可されていないため、自分の声は録音されません。"></p>
+      <button id="grant-mic" data-en="Allow in settings" data-ja="設定で許可する"></button>
+    </section>
+
+    <!-- Not recording -->
+    <section id="idle" hidden>
+      <div class="field">
+        <label data-en="Tab to record" data-ja="録音するタブ"></label>
+        <div class="tab"><img id="tab-icon" alt="" width="16" height="16" /> <span id="tab-title"></span></div>
+      </div>
+      <div class="field">
+        <label for="name" data-en="Name (optional)" data-ja="名前（省略可）"></label>
+        <input id="name" type="text" data-en="weekly-sync" data-ja="weekly-sync" maxlength="80" />
+      </div>
+      <div class="checks">
+        <label><input id="record-mic" type="checkbox" /> <span data-en="Record the microphone" data-ja="マイクを録音"></span></label>
+        <label><input id="start-muted" type="checkbox" /> <span data-en="Start muted" data-ja="ミュートで開始"></span></label>
+      </div>
+      <button id="start" class="record" data-en="● Start recording" data-ja="● 録音開始"></button>
+      <p class="note" data-en="Tell the participants and get their consent before recording." data-ja="録音は参加者への告知と同意を得たうえで行ってください。"></p>
+    </section>
+
+    <!-- Recording -->
+    <section id="recording" hidden>
+      <div class="rec-head">
+        <span class="dot"></span>
+        <span id="rec-state" data-en="Recording" data-ja="録音中"></span>
+        <span id="elapsed" class="elapsed">00:00</span>
+      </div>
+      <div class="tab small"><span id="rec-title"></span></div>
+      <div class="meters">
+        <div class="meter-row"><span data-en="Remote" data-ja="相手"></span><div class="meter"><div id="meter-remote"></div></div></div>
+        <div class="meter-row" id="mic-meter-row"><span data-en="Me" data-ja="自分"></span><div class="meter"><div id="meter-mic"></div></div></div>
+      </div>
+      <ul id="warnings" class="warnings"></ul>
+      <div class="row">
+        <button id="mute"></button>
+        <button id="shot" data-en="Screenshot" data-ja="スクリーンショット"></button>
+      </div>
+      <div class="row">
+        <input id="marker-label" type="text" data-en="Marker label (optional)" data-ja="マーカーのラベル（省略可）" />
+        <button id="marker" data-en="Marker" data-ja="マーカー"></button>
+      </div>
+      <p id="counts" class="note"></p>
+      <button id="stop" class="stop" data-en="■ Stop and save" data-ja="■ 停止して保存"></button>
+      <p class="note"><span data-en="Saving to" data-ja="保存先"></span> <code id="rec-dir"></code></p>
+    </section>
+
+    <!-- Saving -->
+    <section id="saving" hidden>
+      <p class="saving" data-en="Saving…" data-ja="保存しています…"></p>
+    </section>
+
+    <section id="last" hidden>
+      <h2 data-en="Last session" data-ja="最後のセッション"></h2>
+      <p><code id="last-name"></code></p>
+      <p class="note" data-en="Transcribe and summarize it with cappy / wincappy:" data-ja="cappy / wincappy で文字起こしと要約:"></p>
+      <div class="command">
+        <code id="last-command"></code>
+        <button id="copy-command" class="icon" title="Copy" aria-label="Copy">⧉</button>
+      </div>
+    </section>
+
+    <footer>
+      <span class="note"><span data-en="Output:" data-ja="保存先:"></span> <code class="output-name">—</code></span>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

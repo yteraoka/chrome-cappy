@@ -1,0 +1,16 @@
+{
+  "name": "chrome-cappy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that records a tab's audio and the microphone in the session format of cappy / wincappy",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
