@@ -12,7 +12,16 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses SHA-256 object IDs, which actions/checkout cannot fetch:
+      # git clone detects the object format from the remote.
+      - name: Checkout
+        env:
+          REPO: ${{ github.server_url }}/${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git clone --no-checkout --filter=blob:none "$REPO" .
+          git fetch --depth=1 origin "$SHA"
+          git checkout --detach FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: 24
