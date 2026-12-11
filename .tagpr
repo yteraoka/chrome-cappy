@@ -1,0 +1,13 @@
+# config file for the tagpr in git config format
+# The tagpr generates the initial configuration, which you can rewrite to suit your environment.
+# CONFIGURATIONS:
+#   tagpr.releaseBranch: the release branch, into which the release pull request is merged
+#   tagpr.versionFile: files that hold the version; the first one decides the version
+#   tagpr.vPrefix: whether tags have a "v" prefix
+#   tagpr.release: false, so that the release workflow (.github/workflows/release.yml)
+#     creates the GitHub Release with the package attached when the tag is pushed
+[tagpr]
+	vPrefix = true
+	releaseBranch = main
+	versionFile = manifest.json,package.json
+	release = false

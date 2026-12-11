@@ -1,0 +1,55 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to release again (for example v0.1.0)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      # This repository uses SHA-256 object IDs, which actions/checkout cannot fetch:
+      # git clone detects the object format from the remote.
+      - name: Checkout
+        env:
+          REPO: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          git clone --no-checkout --filter=blob:none "$REPO" .
+          git fetch --depth=1 origin "refs/tags/$TAG:refs/tags/$TAG"
+          git checkout --detach "refs/tags/$TAG"
+      - uses: jdx/mise-action@v5
+      - name: Check the version
+        run: |
+          version="$(node -p "require('./manifest.json').version")"
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::manifest.json has version $version, but the tag is $TAG"
+            exit 1
+          fi
+      - run: npm test
+      - name: Package
+        run: npm run package
+      # Create a draft, attach the package, then publish, so that the release is complete
+      # when it is published. Running it again for the same tag replaces the package.
+      - name: Publish the GitHub Release
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --generate-notes --verify-tag --title "$TAG"
+          fi
+          gh release upload "$TAG" "dist/chrome-cappy-${TAG#v}.zip" --clobber
+          gh release edit "$TAG" --draft=false
