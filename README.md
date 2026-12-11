@@ -121,6 +121,10 @@ npm run package        # dist/chrome-cappy-<version>.zip (needs the zip command)
 | `src/lib/session.js` | cappy's `session.json`, directory names, screenshot file names |
 | `src/ui/` | Popup and settings page |
 
+### Releases
+
+[tagpr](https://github.com/Songmu/tagpr) keeps a release pull request open for the changes on `main`, which updates the version in `manifest.json` and `package.json` and `CHANGELOG.md`. Merging it pushes the tag `v<version>`, and the release workflow then attaches `chrome-cappy-<version>.zip` to the GitHub Release. To release an existing tag again, run the release workflow by hand with the tag.
+
 ## License
 
 MIT

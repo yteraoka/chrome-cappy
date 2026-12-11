@@ -121,6 +121,10 @@ npm run package        # dist/chrome-cappy-<version>.zip（zip コマンドが�
 | `src/lib/session.js` | cappy 形式の `session.json`、フォルダ名、スクリーンショットのファイル名 |
 | `src/ui/` | ポップアップと設定ページ |
 
+### リリース
+
+[tagpr](https://github.com/Songmu/tagpr) が `main` の変更をまとめたリリース PR を開いておきます（`manifest.json` と `package.json` のバージョン、`CHANGELOG.md` を更新します）。これをマージすると `v<version>` のタグが push され、release ワークフローが GitHub Releases に `chrome-cappy-<version>.zip` を添付して公開します。既存のタグでリリースし直すときは、release ワークフローをそのタグを指定して手動で実行してください。
+
 ## ライセンス
 
 MIT
