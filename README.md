@@ -104,7 +104,7 @@ If Chrome or the extension stops while recording, or the output folder cannot be
 
 ## Development
 
-No build step and no dependencies.
+No build step and no dependencies. The Node.js version is managed with [mise](https://mise.jdx.dev/) (`mise.toml`): run `mise install` first.
 
 ```sh
 npm test               # tests of src/lib (node:test)

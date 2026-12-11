@@ -104,7 +104,7 @@ Chrome や拡張機能が録音中に止まった場合や、保存先に書き�
 
 ## 開発
 
-ビルドは不要です。依存パッケージもありません。
+ビルドは不要です。依存パッケージもありません。Node.js のバージョンは [mise](https://mise.jdx.dev/) で管理しています（`mise.toml`）。最初に `mise install` を実行してください。
 
 ```sh
 npm test               # src/lib のテスト（node:test）
