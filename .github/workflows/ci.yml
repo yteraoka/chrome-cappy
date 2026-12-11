@@ -22,9 +22,7 @@ jobs:
           git clone --no-checkout --filter=blob:none "$REPO" .
           git fetch --depth=1 origin "$SHA"
           git checkout --detach FETCH_HEAD
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
+      - uses: jdx/mise-action@v5
       - name: Syntax check
         run: for f in $(git ls-files '*.js' '*.mjs'); do node --check "$f"; done
       - name: Validate manifest
