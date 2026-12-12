@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "chrome-cappy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Records a tab's audio and your microphone, with screenshots, for transcription and summaries with cappy / wincappy.",
   "minimum_chrome_version": "116",
   "permissions": ["tabCapture", "offscreen", "activeTab", "storage", "unlimitedStorage", "notifications"],

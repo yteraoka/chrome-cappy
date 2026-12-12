@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.1.1](https://github.com/yteraoka/chrome-cappy/compare/v0.1.0...v0.1.1) - 2026-12-12
+
+- Lock the workflows' actions with a workflow lockfile by @yteraoka in https://github.com/yteraoka/chrome-cappy/pull/5
+- Configure Renovate by @renovate[bot] in https://github.com/yteraoka/chrome-cappy/pull/7
+- Automerge non-major Renovate updates with GitHub's auto-merge by @yteraoka in https://github.com/yteraoka/chrome-cappy/pull/10
+- Update Node.js to v26 by @renovate[bot] in https://github.com/yteraoka/chrome-cappy/pull/8
+
 ## [v0.1.0](https://github.com/yteraoka/chrome-cappy/commits/v0.1.0) - 2026-12-12
 
 - Manage the Node.js version with mise by @yteraoka in https://github.com/yteraoka/chrome-cappy/pull/1
