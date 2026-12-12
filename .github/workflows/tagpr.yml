@@ -18,7 +18,7 @@ jobs:
       # The tag must be pushed with a token other than GITHUB_TOKEN to start the release workflow.
       - name: Generate token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ vars.TAGPR_APP_ID }}
           private-key: ${{ secrets.TAGPR_APP_PRIVATE_KEY }}
@@ -30,6 +30,6 @@ jobs:
           REPO: ${{ github.server_url }}/${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
         run: git clone --branch "$BRANCH" "$REPO" .
-      - uses: Songmu/tagpr@v1
+      - uses: Songmu/tagpr@v1.22.0
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
