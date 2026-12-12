@@ -20,11 +20,8 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ vars.TAGPR_APP_ID }}
+          client-id: ${{ vars.TAGPR_APP_ID }}
           private-key: ${{ secrets.TAGPR_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-issues: read
       # This repository uses SHA-256 object IDs, which actions/checkout cannot fetch.
       # tagpr needs the release branch checked out with its history, and authenticates
       # its own fetches and pushes with GITHUB_TOKEN.
