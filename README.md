@@ -125,6 +125,8 @@ npm run package        # dist/chrome-cappy-<version>.zip (needs the zip command)
 
 [tagpr](https://github.com/Songmu/tagpr) keeps a release pull request open for the changes on `main`, which updates the version in `manifest.json` and `package.json` and `CHANGELOG.md`. Merging it pushes the tag `v<version>`, and the release workflow then attaches `chrome-cappy-<version>.zip` to the GitHub Release. To release an existing tag again, run the release workflow by hand with the tag.
 
+The actions the workflows use are locked to commits in `.github/workflows/actions.lock`, which CI checks. After changing a `uses:` line, run `gh actions-lock` (install it with `gh extension install github/gh-actions-lock`) and commit the lockfile with the change.
+
 ## License
 
 MIT

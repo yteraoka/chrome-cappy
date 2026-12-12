@@ -125,6 +125,8 @@ npm run package        # dist/chrome-cappy-<version>.zip（zip コマンドが�
 
 [tagpr](https://github.com/Songmu/tagpr) が `main` の変更をまとめたリリース PR を開いておきます（`manifest.json` と `package.json` のバージョン、`CHANGELOG.md` を更新します）。これをマージすると `v<version>` のタグが push され、release ワークフローが GitHub Releases に `chrome-cappy-<version>.zip` を添付して公開します。既存のタグでリリースし直すときは、release ワークフローをそのタグを指定して手動で実行してください。
 
+ワークフローで使う action は `.github/workflows/actions.lock` でコミットに固定していて、CI でその内容を検査しています。`uses:` を変えたら `gh actions-lock` を実行し（`gh extension install github/gh-actions-lock` で入ります）、lockfile も一緒にコミットしてください。
+
 ## ライセンス
 
 MIT
