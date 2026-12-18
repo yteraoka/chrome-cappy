@@ -30,6 +30,6 @@ jobs:
           REPO: ${{ github.server_url }}/${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
         run: git clone --branch "$BRANCH" "$REPO" .
-      - uses: Songmu/tagpr@v1.22.0
+      - uses: Songmu/tagpr@v1.22.1
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
